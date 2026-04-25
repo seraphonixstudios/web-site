@@ -1,0 +1,6 @@
+.env
+node_modules/
+uploads/
+AI_Image_Generator/
+*.log
+.DS_Store

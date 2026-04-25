@@ -1,0 +1,32 @@
+=====================================
+VERILYSOVEREIGN.ORG DEPLOYMENT
+=====================================
+Date: 04/21/2026 02:30:47
+Server: Hostinger VPS
+IP: 76.13.242.128
+
+COMPONENTS DEPLOYED:
+✅ Main Sphere Interface
+✅ Store (with cart)
+✅ Branding Assets  
+✅ Genesis Engine (entry point)
+⏳ Genesis Full Assets (uploading)
+
+DNS CONFIGURATION NEEDED:
+1. Go to Hostinger Domain Dashboard
+2. Click  Edit DNS for verilysovereign.org
+3. Add A Record:
+   - Name: @ (or leave blank)
+   - Points to: 76.13.242.128
+   - TTL: 3600
+4. Save and wait 5-60 minutes
+
+SSL CERTIFICATE:
+Run after DNS propagates:
+certbot --nginx -d verilysovereign.org
+
+WEBSITE ACCESS:
+- Via IP: http://76.13.242.128
+- Via Domain: https://verilysovereign.org (after DNS)
+
+=====================================

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Store Catalog - Atlantiplex</title>
+    <meta name="description" content="Explore Atlantiplex's AI-powered tools and no-code solutions. Shop our catalog of innovative digital products.">
+    <meta name="keywords" content="AI tools, no-code solutions, digital products, AI chatbot, workflow automation, Atlantiplex store">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- CSS files removed - using inline styles -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+    <style>
+        /* Enhanced CSS for Matrix sci-fi, Max Headroom glitch, and Atlantean tech feel */
+        :root {
+            --neon-green: #00ff00;
+            --matrix-green: #0f0;
+            --atlantean-blue: #00bfff;
+            --glitch-red: #ff0000;
+            --cyber-purple: #9b00ff;
+            --background-dark: #001a33;
+        }
+
+        body {
+            background-color: var(--background-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Enhanced Ocean Background with Matrix Code Rain Integration */
+        .ocean-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #001a33, #000033);
+            z-index: -2;
+            animation: wave 10s infinite linear;
+        }
+
+        /* Matrix Code Rain */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .matrix-rain canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Light Rays with Holographic Atlantean Glow */
+        .light-rays {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top, rgba(0, 191, 255, 0.2), transparent);
+            z-index: -1;
+            animation: pulse 5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Enhanced Seaweed with Cyber Glow */
+        .seaweed {
+            position: absolute;
+            bottom: 0;
+            width: 30px;
+            height: 200px;
+            animation: sway 5s infinite ease-in-out;
+            filter: drop-shadow(0 0 5px var(--atlantean-blue));
+        }
+
+        @keyframes sway {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Bubbles with Glitch Effect */
+        .bubbles {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: bubble-rise 10s infinite linear;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        @keyframes bubble-rise {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* Atlantean Crystal Elements */
+        .crystal-bg {
+            position: absolute;
+            width: 50px;
+            height: 100px;
+            background: linear-gradient(45deg, var(--atlantean-blue), var(--cyber-purple));
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: crystal-glow 3s infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes crystal-glow {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+            100% { filter: brightness(1); }
+        }
+
+        /* Max Headroom Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0, 255, 0, 0.05) 2px, rgba(0, 255, 0, 0.05) 4px);
+            pointer-events: none;
+            z-index: 1;
+            animation: scan 0.5s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 4px; }
+        }
+
+        /* Page Header with Max Headroom Glitch */
+        .page-header {
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--matrix-green);
+            animation: glitch 1s infinite;
+            font-family: 'VT323', monospace; /* Retro digital font */
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); color: var(--glitch-red); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, 2px); color: var(--cyber-purple); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Product Grid Enhancements */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .product {
+            background: rgba(0, 0, 51, 0.8); /* Darker cyber background */
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px var(--atlantean-blue);
+            transition: transform 0.3s;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: sepia(0.2) hue-rotate(180deg); /* Atlantean tint */
+            transition: filter 0.3s;
+        }
+
+        .product:hover .product-image {
+            animation: glitch-image 0.5s infinite;
+        }
+
+        @keyframes glitch-image {
+            0% { transform: translate(0); filter: sepia(0.2) hue-rotate(180deg); }
+            20% { transform: translate(-2px, 2px); filter: sepia(0.2) hue-rotate(180deg) brightness(1.2); }
+            40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, 2px); filter: sepia(0.2) hue-rotate(180deg) invert(0.1); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); filter: sepia(0.2) hue-rotate(180deg); }
+        }
+
+        .product h3 {
+            font-family: 'VT323', monospace;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--matrix-green);
+        }
+
+        .bubble-popup {
+            background: rgba(0, 191, 255, 0.2);
+            border: 1px solid var(--atlantean-blue);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Button Glitch Effects */
+        .add-to-cart,
+        .ai-quick-prompt,
+        .ai-send-button,
+        .modal-close,
+        .ai-chat-close,
+        .ai-chat-toggle {
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+            font-family: 'VT323', monospace;
+        }
+
+        .add-to-cart:hover,
+        .ai-quick-prompt:hover,
+        .ai-send-button:hover,
+        .modal-close:hover,
+        .ai-chat-close:hover,
+        .ai-chat-toggle:hover {
+            animation: glitch-button 0.3s steps(5, end) infinite;
+            background: var(--neon-green);
+            color: black;
+        }
+
+        @keyframes glitch-button {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-2px, 2px); clip-path: inset(0 0 0 0); }
+            40% { transform: translate(2px, -2px); clip-path: inset(10% 0 0 0); }
+            60% { transform: translate(-2px, 2px); clip-path: inset(0 10% 0 0); }
+            80% { transform: translate(2px, -2px); clip-path: inset(0 0 10% 0); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .add-to-cart::before,
+        .ai-quick-prompt::before,
+        .ai-send-button::before,
+        .modal-close::before,
+        .ai-chat-close::before,
+        .ai-chat-toggle::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--glitch-red);
+            overflow: hidden;
+            clip-path: inset(0 0 0 0);
+            animation: glitch-before 1.5s infinite linear alternate-reverse;
+            pointer-events: none;
+        }
+
+        .add-to-cart::after,
+        .ai-quick-prompt::after,
+        .ai-send-button::after,
+        .modal-close::after,
+        .ai-chat-close::after,
+        .ai-chat-toggle::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: var(--cyber-purple);
+            overflow: hidden;
+            clip-path: inset(0 0 0 0);
+            animation: glitch-after 1s infinite linear alternate-reverse;
+            pointer-events: none;
+        }
+
+        @keyframes glitch-before {
+            0% { clip-path: inset(49% 0 51% 0); transform: translate(-2px, 2px); }
+            10% { clip-path: inset(20% 0 80% 0); transform: translate(2px, -2px); }
+            20% { clip-path: inset(55% 0 45% 0); transform: translate(-2px, 2px); }
+            30% { clip-path: inset(30% 0 70% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(80% 0 20% 0); transform: translate(-2px, 2px); }
+            50% { clip-path: inset(10% 0 90% 0); transform: translate(2px, -2px); }
+            60% { clip-path: inset(70% 0 30% 0); transform: translate(-2px, 2px); }
+            70% { clip-path: inset(40% 0 60% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(90% 0 10% 0); transform: translate(-2px, 2px); }
+            90% { clip-path: inset(5% 0 95% 0); transform: translate(2px, -2px); }
+            100% { clip-path: inset(49% 0 51% 0); transform: translate(-2px, 2px); }
+        }
+
+        @keyframes glitch-after {
+            0% { clip-path: inset(51% 0 49% 0); transform: translate(2px, -2px); }
+            10% { clip-path: inset(80% 0 20% 0); transform: translate(-2px, 2px); }
+            20% { clip-path: inset(45% 0 55% 0); transform: translate(2px, -2px); }
+            30% { clip-path: inset(70% 0 30% 0); transform: translate(-2px, 2px); }
+            40% { clip-path: inset(20% 0 80% 0); transform: translate(2px, -2px); }
+            50% { clip-path: inset(90% 0 10% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(30% 0 70% 0); transform: translate(2px, -2px); }
+            70% { clip-path: inset(60% 0 40% 0); transform: translate(-2px, 2px); }
+            80% { clip-path: inset(10% 0 90% 0); transform: translate(2px, -2px); }
+            90% { clip-path: inset(95% 0 5% 0); transform: translate(-2px, 2px); }
+            100% { clip-path: inset(51% 0 49% 0); transform: translate(2px, -2px); }
+        }
+
+        .add-to-cart {
+            background: var(--cyber-purple);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            data-text: "Add to Cart";
+        }
+
+        .ai-quick-prompt {
+            background: var(--atlantean-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 0.25rem;
+            data-text: attr(data-text); /* Use actual text for glitch */
+        }
+
+        .ai-send-button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            data-text: "Send";
+        }
+
+        .modal-close,
+        .ai-chat-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            data-text: "&times;";
+        }
+
+        .ai-chat-toggle {
+            background: var(--cyber-purple);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            data-text: "AI";
+        }
+
+        /* Footer Enhancements */
+        .footer-content {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--atlantean-blue);
+        }
+
+        .social-orb {
+            background: rgba(0, 0, 51, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .social-orb:hover {
+            transform: rotate(360deg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* Partner Logos */
+        .partner-logos {
+            animation: fadeIn 1s ease-in;
+            padding: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .partner-logo {
+            transition: transform 0.3s ease, filter 0.3s ease;
+            max-width: 200px;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 30px rgba(255, 193, 7, 1));
+        }
+
+        /* AI Chat Widget with Max Headroom Stutter */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .ai-chat-container {
+            background: rgba(0, 0, 51, 0.9);
+            border: 2px solid var(--neon-green);
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 0 20px var(--matrix-green);
+        }
+
+        .ai-chat-header {
+            background: var(--cyber-purple);
+            padding: 1rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'VT323', monospace;
+        }
+
+        .ai-message {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            margin: 0.5rem;
+            max-width: 80%;
+            animation: stutter 0.5s;
+        }
+
+        @keyframes stutter {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(2px); }
+            40% { transform: translateX(-2px); }
+            60% { transform: translateX(2px); }
+            80% { transform: translateX(-2px); }
+            100% { transform: translateX(0); }
+        }
+
+        .ai-message.ai {
+            background: var(--atlantean-blue);
+            align-self: flex-start;
+        }
+
+        /* Modal with Holographic Effect */
+        .modal {
+            background: rgba(0, 0, 51, 0.9);
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 30px var(--cyber-purple);
+            animation: hologram-fade 1s;
+        }
+
+        @keyframes hologram-fade {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Animated Ocean Background with Matrix Integration -->
+    <div class="ocean-bg"></div>
+    <div class="light-rays"></div>
+    <div class="neon-grid"></div>
+    <div class="matrix-rain"><canvas id="matrix-canvas"></canvas></div>
+    <div class="scanline"></div>
+    
+    <!-- Dome Canopy -->
+    <div class="dome-overlay" aria-hidden="true">
+        <div class="dome-canopy"></div>
+        <div class="dome-ring"></div>
+        <div class="dome-ring"></div>
+    </div>
+
+    <!-- SVG Filters (kept original, enhanced with more distortion) -->
+    <svg class="filters">
+        <defs>
+            <filter id="wave" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" seed="5"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/> <!-- Increased scale for more sci-fi wave -->
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Background Elements with Atlantean Crystals -->
+    <div class="bg-elements">
+        <svg class="seaweed" style="left: 5%;" viewBox="0 0 30 200" fill="#2d5a27">
+            <path d="M15 200 Q5 150 15 100 Q25 50 15 0 Q5 50 15 100 Q25 150 15 200" opacity="0.7"/>
+        </svg>
+        <svg class="seaweed" style="right: 8%;" viewBox="0 0 30 200" fill="#2d5a27">
+            <path d="M15 200 Q0 150 15 100 Q30 50 15 0 Q0 50 15 100 Q30 150 15 200" opacity="0.6"/>
+        </svg>
+        <svg class="seaweed" style="left: 15%; bottom: -50px; transform: scale(0.8);" viewBox="0 0 30 200" fill="#2d5a27">
+            <path d="M15 200 Q5 150 15 100 Q25 50 15 0 Q5 50 15 100 Q25 150 15 200" opacity="0.5"/>
+        </svg> <!-- Added more seaweed -->
+        <div class="crystal-bg" style="top: 20%; left: 10%;"></div> <!-- Added crystal -->
+        <div class="crystal-bg" style="bottom: 15%; right: 15%; transform: rotate(180deg);"></div> <!-- Another crystal -->
+        <div class="crystal-bg" style="top: 50%; left: 5%; transform: scale(0.7) rotate(45deg);"></div> <!-- More crystal -->
+        <div class="crystal-bg" style="bottom: 30%; right: 5%; transform: scale(1.2);"></div> <!-- More crystal -->
+    </div>
+
+    <!-- Enhanced Bubbles -->
+    <div class="bubbles" aria-hidden="true" id="bubbles-container"></div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <a href="index.html" class="back-link">← Back to Home</a>
+        
+        <!-- Partner Logos -->
+        <div class="partner-logos" style="display: flex; justify-content: center; align-items: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            <img src="../branding/sovereignVerilylogo - Copy - Copy.png" alt="Seraphonix Studios" class="partner-logo" style="height: 120px; width: auto; object-fit: contain; filter: drop-shadow(0 0 20px rgba(255, 193, 7, 0.8));">
+            <img src="../branding/Copilot_20260215_023027.png" alt="Sovereign Verily" class="partner-logo" style="height: 120px; width: auto; object-fit: contain; filter: drop-shadow(0 0 20px rgba(255, 193, 7, 0.8));">
+        </div>
+        
+        <h1>🛍️ Atlantiplex Web Store</h1>
+        <p style="color: var(--atlantean-blue); opacity: 0.8; max-width: 600px; margin: 0 auto;">
+            Discover our collection of AI-powered tools, tech and no-code solutions forged in the crushing depths of the Atlantiplex.
+        </p>
+    </header>
+
+    <!-- Product Grid - Completed & Ready to Ship Projects -->
+    <main>
+        <div class="product-grid">
+            <!-- Product 1: AI Image Generator v5 -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=300&fit=crop" 
+                     alt="AI Image Generator v5" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🎨 AI Image Generator v5</h3>
+                <p class="price">$99.00 <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.8em;">$149.00</span></p>
+                <div class="bubble-popup">
+                    <strong>Multi-Provider AI Image Generation</strong><br>
+                    Premium image generation with multi-provider support (Ollama, OpenAI, Stable Diffusion). Features batch generation, multiple style presets, enhanced gallery with search/filters, and dark/light/cyberpunk themes.<br><br>
+                    <em style="color: var(--neon-green);">🌊 Free Community Edition available on GitHub</em>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('AI Image Generator v5', 99.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 2: AI Voice Assistant -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" 
+                     alt="AI Voice Assistant" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🎤 AI Voice Assistant</h3>
+                <p class="price">$199.00</p>
+                <div class="bubble-popup">
+                    <strong>Real-Time Voice AI Interface</strong><br>
+                    Professional voice assistant with real-time audio visualization, multi-provider AI chat (Ollama, Groq, OpenAI), speech-to-text, text-to-speech with ElevenLabs, and beautiful modern UI with voice settings.
+                </div>
+                <button class="add-to-cart" onclick="addToCart('AI Voice Assistant', 199.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 3: Ghost Marketing Agent -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" 
+                     alt="Ghost Marketing Agent" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>👻 Ghost Marketing Agent</h3>
+                <p class="price">$399.00</p>
+                <div class="bubble-popup">
+                    <strong>AI-Powered Marketing Automation</strong><br>
+                    Complete marketing automation platform with campaign management, lead tracking, analytics dashboard, AI content generation for emails/social media, and multi-tenant support. Professional SaaS interface.<br><br>
+                    <em style="color: var(--neon-green);">💎 Compare to $299/month competitors - yours forever!</em>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('Ghost Marketing Agent', 399.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 4: AI Film Generator -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=300&fit=crop" 
+                     alt="AI Film Generator" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🎬 AI Film Generator</h3>
+                <p class="price">$249.00</p>
+                <div class="bubble-popup">
+                    <strong>End-to-End AI Video Production</strong><br>
+                    Professional film generation with multi-scene storyboards, AI prompt enhancement, 10 style presets, 8 film templates, music & SFX generation, project management, and export to multiple formats.
+                </div>
+                <button class="add-to-cart" onclick="addToCart('AI Film Generator', 249.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 5: AI RAG Chatbot Template -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&h=300&fit=crop" 
+                     alt="AI RAG Chatbot Template" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🤖 AI RAG Chatbot Template</h3>
+                <p class="price">$249.00 <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.8em;">$449.00</span></p>
+                <div class="bubble-popup">
+                    <strong>Retrieval-Augmented Generation Chatbot</strong><br>
+                    Production-ready RAG chatbot with document retrieval, vector database integration, multi-provider AI support, Dockerized deployment, and customizable knowledge base.<br><br>
+                    <em style="color: var(--neon-green);">🌊 Free Community Edition available on GitHub</em>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('AI RAG Chatbot Template', 249.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 6: SaaS Multi-Tenant Boilerplate -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" 
+                     alt="SaaS Multi-Tenant Boilerplate" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🏢 SaaS Multi-Tenant Boilerplate</h3>
+                <p class="price">$299.00</p>
+                <div class="bubble-popup">
+                    <strong>Production-Ready SaaS Foundation</strong><br>
+                    Complete multi-tenant SaaS boilerplate with tenant isolation, user management, subscription billing, admin dashboard, API endpoints, and scalable architecture. Jumpstart your SaaS business.
+                </div>
+                <button class="add-to-cart" onclick="addToCart('SaaS Multi-Tenant Boilerplate', 299.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 7: API Integration Kit -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=300&fit=crop" 
+                     alt="API Integration Kit" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🔗 API Integration Kit</h3>
+                <p class="price">$149.00 <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.8em;">$199.00</span></p>
+                <div class="bubble-popup">
+                    <strong>Universal API Connector Framework</strong><br>
+                    Comprehensive API integration toolkit with OpenAPI specifications, pre-built connectors, database integration scripts, drag-and-drop workflow builder, and authentication handlers.
+                </div>
+                <button class="add-to-cart" onclick="addToCart('API Integration Kit', 149.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+
+            <!-- Product 8: AtlasStack Branding & UI Kit -->
+            <article class="product">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=300&fit=crop" 
+                     alt="AtlasStack Branding & UI Kit" 
+                     class="product-image"
+                     loading="lazy">
+                <h3>🎨 AtlasStack Branding & UI Kit</h3>
+                <p class="price">$79.00 <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.8em;">$149.00</span></p>
+                <div class="bubble-popup">
+                    <strong>Complete Design System & Assets</strong><br>
+                    Professional branding package with logo assets, UI component library, design tokens, CSS frameworks, icon sets, typography guidelines, and marketing visuals. Build consistent products faster.<br><br>
+                    <em style="color: var(--neon-green);">🎁 FREE with any bundle purchase!</em>
+                </div>
+                <button class="add-to-cart" onclick="addToCart('AtlasStack Branding & UI Kit', 79.00)" data-text="Add to Cart">
+                    Add to Cart
+                </button>
+            </article>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="contact-link" onclick="openModal(); return false;" aria-label="Contact Us">
+                Contact: support@seraphonix.com
+            </a>
+            
+            <div class="social-orbs">
+                <a href="https://twitter.com/r1914514" class="social-orb" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com" class="social-orb" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/@manticore-ubermensch" class="social-orb" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                    </svg>
+                </a>
+                <a href="https://discord.com" class="social-orb" aria-label="Discord" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="legal-links">
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contact-modal" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close" data-text="&times;">&times;</button>
+            <h2>🌊 Send Us a Message</h2>
+            <form id="contact-form" onsubmit="handleSubmit(event)">
+                <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
+                <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email">
+                <textarea name="message" placeholder="Your Message" required aria-label="Your Message"></textarea>
+                <button type="submit" data-text="Send Message">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div class="ai-chat-widget">
+        <div class="ai-chat-container" id="ai-chat">
+            <div class="ai-chat-header">
+                <h3><span>🧠</span> Atlantiplex AI</h3>
+                <div class="ai-chat-status">
+                    <span class="ai-status-dot" id="ai-status-dot"></span>
+                    <span id="ai-status-text">Connecting...</span>
+                </div>
+                <button class="ai-chat-close" onclick="toggleAIChat()" aria-label="Close chat" data-text="&times;">&times;</button>
+            </div>
+            <div class="ai-chat-messages" id="ai-messages">
+                <div class="ai-message ai">
+                    <span class="ai-message-avatar">🌊</span>
+                    Welcome to the store! Ask me about our AI products, pricing, or how to get started in the Matrix.
+                </div>
+            </div>
+            <div class="ai-quick-prompts">
+                <button class="ai-quick-prompt" onclick="sendQuickPrompt('What AI tools do you offer?')" data-text="AI Tools">AI Tools</button>
+                <button class="ai-quick-prompt" onclick="sendQuickPrompt('Tell me about pricing')" data-text="Pricing">Pricing</button>
+                <button class="ai-quick-prompt" onclick="sendQuickPrompt('How do I purchase?')" data-text="Purchase">Purchase</button>
+            </div>
+            <div class="ai-chat-input-container">
+                <div class="ai-chat-input-wrapper">
+                    <textarea class="ai-chat-input" id="ai-input" placeholder="Type your message..." rows="1" onkeydown="handleAIKeydown(event)"></textarea>
+                    <button class="ai-send-button" id="ai-send-btn" onclick="sendAIMessage()" aria-label="Send message" data-text="Send">
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button class="ai-chat-toggle" id="ai-chat-toggle" onclick="toggleAIChat()" aria-label="Open AI chat" data-text="AI Chat">
+            <svg class="ai-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <svg class="ai-icon-animated" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+        </button>
+    </div>
+
+    <script src="script.js"></script>\n    <script src="checkout-fix.js"></script>
+    <script src="chat.js"></script>\n    <script src="checkout-fix.js"></script>
+    <!-- Added JS for Matrix Rain, Bubbles, etc. -->
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+
+        const matrixChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:",.<>?/'.split('');
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array.from({ length: columns }, () => Math.random() * canvas.height / fontSize);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = `${fontSize}px monospace`;
+
+            drops.forEach((y, x) => {
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                ctx.fillText(text, x * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[x] = 0;
+                drops[x]++;
+            });
+        }
+
+        setInterval(drawMatrix, 50);
+
+        // Dynamic Bubbles
+        const bubblesContainer = document.getElementById('bubbles-container');
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.width = bubble.style.height = `${Math.random() * 20 + 10}px`;
+            bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            bubblesContainer.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 10000);
+        }
+
+        setInterval(createBubble, 300);
+
+        // Assume original script.js and chat.js handle addToCart, modals, chat, etc.
+    </script>\n    <script src="checkout-fix.js"></script>
+</body>
+</html>
