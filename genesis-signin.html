@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis AI - Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-purple: #9d00ff;
+            --bg-dark: #0a0a0f;
+            --bg-panel: #0d1117;
+            --border-color: #1a1a2e;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+        
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0,240,255,0.2);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            border-radius: 4px;
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,240,255,0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: #888;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+        
+        .error {
+            background: rgba(255,0,64,0.2);
+            border: 1px solid #ff0040;
+            color: #ff0040;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        
+        .success {
+            background: rgba(0,255,65,0.2);
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+            position: relative;
+        }
+        
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--border-color);
+        }
+        
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+        
+        .quota-info {
+            background: rgba(0,240,255,0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .quota-info strong {
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+        }
+        
+        .switch {
+            text-align: center;
+            margin-top: 16px;
+            color: #888;
+        }
+        
+        .switch a {
+            color: var(--neon-cyan);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .switch a:hover {
+            text-decoration: underline;
+        }
+        
+        .hidden { display: none; }
+        
+        .verification-inputs {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .verification-inputs input {
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+        }
+        
+        .user-info {
+            background: rgba(0,255,65,0.1);
+            border: 1px solid #00ff41;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .user-info h3 {
+            color: #00ff41;
+            margin-bottom: 10px;
+        }
+        
+        .quota-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .quota-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width 0.5s;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>GENESIS AI</h1>
+            <p class="subtitle">AI Image Generator</p>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="quota-info">
+                    <strong>20 FREE</strong> generations per day
+                </div>
+                
+                <div id="loginError" class="error hidden"></div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                </div>
+                
+                <button class="btn" onclick="doLogin()">SIGN IN</button>
+                
+                <div class="switch">
+                    Don't have an account? <a onclick="showRegister()">Sign up</a>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <div id="registerError" class="error hidden"></div>
+                <div id="registerSuccess" class="success hidden"></div>
+                
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="registerName" placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" placeholder="At least 6 characters">
+                </div>
+                
+                <button class="btn" onclick="doRegister()">CREATE ACCOUNT</button>
+                
+                <div class="switch">
+                    Already have an account? <a onclick="showLogin()">Sign in</a>
+                </div>
+            </div>
+            
+            <!-- Verify Form -->
+            <div id="verifyForm" class="hidden">
+                <p style="margin-bottom: 16px; color: #888;">
+                    Check your email for the verification code.
+                </p>
+                
+                <div id="verifyError" class="error hidden"></div>
+                
+                <div class="form-group">
+                    <label>Verification Code</label>
+                    <input type="text" id="verifyCode" placeholder="000000" maxlength="6" style="text-align: center; letter-spacing: 8px; font-size: 1.5rem;">
+                </div>
+                
+                <button class="btn" onclick="doVerify()">VERIFY EMAIL</button>
+                
+                <div class="switch">
+                    Didn't receive code? <a onclick="resendCode()">Resend</a>
+                </div>
+            </div>
+            
+            <!-- Dashboard (after login) -->
+            <div id="dashboard" class="hidden">
+                <div class="user-info">
+                    <h3>Welcome, <span id="userName"></span>!</h3>
+                    <p>Email: <span id="userEmail"></span></p>
+                </div>
+                
+                <div class="quota-info">
+                    <div>Daily Generations</div>
+                    <strong id="quotaUsed">0</strong> / <strong id="quotaTotal">20</strong>
+                    <div class="quota-bar">
+                        <div class="quota-fill" id="quotaFill" style="width: 0%"></div>
+                    </div>
+                    <p style="margin-top: 8px; font-size: 0.8rem; color: #888;" id="quotaReset"></p>
+                </div>
+                
+                <button class="btn" onclick="goToGenesis()">OPEN GENERATOR</button>
+                <button class="btn btn-secondary" onclick="logout()">SIGN OUT</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'https://verilysovereign.org/api';
+        let currentUser = null;
+        let pendingEmail = null;
+        let userToken = localStorage.getItem('genesis_token');
+        
+        if (userToken) checkAuth();
+        
+        async function checkAuth() {
+            try {
+                const res = await fetch(API_URL + '/auth/me', {
+                    headers: { 'Authorization': 'Bearer ' + userToken }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    currentUser = data.user;
+                    showDashboard();
+                } else {
+                    localStorage.removeItem('genesis_token');
+                    userToken = null;
+                }
+            } catch (e) { console.error(e); }
+        }
+        
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('verifyForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            clearErrors();
+        }
+        
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            clearErrors();
+        }
+        
+        function showVerify(email) {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('verifyForm').classList.remove('hidden');
+            pendingEmail = email;
+            clearErrors();
+        }
+        
+        function showDashboard() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('verifyForm').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('quotaUsed').textContent = currentUser.dailyUsed;
+            document.getElementById('quotaTotal').textContent = currentUser.dailyQuota;
+            document.getElementById('quotaFill').style.width = (currentUser.dailyUsed / currentUser.dailyQuota * 100) + '%';
+            
+            const remaining = currentUser.remaining;
+            document.getElementById('quotaReset').textContent = remaining > 0 ? 
+                remaining + ' free generations remaining today' : 'Quota exhausted. Resets at midnight.';
+        }
+        
+        function clearErrors() {
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('registerSuccess').classList.add('hidden');
+            document.getElementById('verifyError').classList.add('hidden');
+        }
+        
+        async function doLogin() {
+            clearErrors();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showError('loginError', 'Please enter email and password');
+                return;
+            }
+            
+            try {
+                const res = await fetch(API_URL + '/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await res.json();
+                
+                if (!data.success) {
+                    if (data.requiresVerification) showVerify(email);
+                    else showError('loginError', data.error);
+                    return;
+                }
+                
+                userToken = data.token;
+                currentUser = data.user;
+                localStorage.setItem('genesis_token', data.token);
+                showDashboard();
+            } catch (e) {
+                showError('loginError', 'Login failed');
+            }
+        }
+        
+        async function doRegister() {
+            clearErrors();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!email || !password) {
+                showError('registerError', 'Please fill in all fields');
+                return;
+            }
+            
+            try {
+                const res = await fetch(API_URL + '/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, name })
+                });
+                
+                const data = await res.json();
+                
+                if (!data.success) {
+                    showError('registerError', data.error);
+                    return;
+                }
+                
+                document.getElementById('registerSuccess').textContent = 'Check your email for verification code!';
+                document.getElementById('registerSuccess').classList.remove('hidden');
+                showVerify(email);
+            } catch (e) {
+                showError('registerError', 'Registration failed');
+            }
+        }
+        
+        async function doVerify() {
+            clearErrors();
+            const code = document.getElementById('verifyCode').value;
+            
+            if (!code || code.length !== 6) {
+                showError('verifyError', 'Please enter the 6-digit code');
+                return;
+            }
+            
+            try {
+                const res = await fetch(API_URL + '/auth/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: pendingEmail, code })
+                });
+                
+                const data = await res.json();
+                
+                if (!data.success) {
+                    showError('verifyError', data.error);
+                    return;
+                }
+                
+                doLogin();
+            } catch (e) {
+                showError('verifyError', 'Verification failed');
+            }
+        }
+        
+        async function resendCode() {
+            if (!pendingEmail) return;
+            try {
+                await fetch(API_URL + '/auth/resend-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: pendingEmail })
+                });
+                alert('Verification code sent!');
+            } catch (e) { alert('Failed to resend code'); }
+        }
+        
+        function goToGenesis() {
+            window.location.href = '/genesis';
+        }
+        
+        function logout() {
+            localStorage.removeItem('genesis_token');
+            userToken = null;
+            currentUser = null;
+            showLogin();
+        }
+        
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+        
+        setInterval(checkAuth, 60000);
+    </script>
+</body>
+</html>
